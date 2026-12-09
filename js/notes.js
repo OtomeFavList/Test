@@ -160,13 +160,9 @@ function filteredTree(filter) {
             .map((r) => ({ ...r, records: (r.records || []).filter((rec) => recordMatchesFilter(rec, r, d, g, f)) }));
           return { ...d, routes };
         })
-        .filter((d) => d.routes.length || (!f.routeChar && d.routes.length === 0 && hasAnyRecordInDate(g, d, f)));
+        .filter((d) => d.routes.length || (!f.routeChar && d.routes.length === 0));
       return { ...g, dates };
     });
-}
-
-function hasAnyRecordInDate(game, date, filter) {
-  return date.routes.some((r) => (r.records || []).some((rec) => recordMatchesFilter(rec, r, date, game, filter)));
 }
 
 // 渲染
