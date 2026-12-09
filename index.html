@@ -820,97 +820,195 @@
 <!-- Notes 模式 wrap，默认 mode-hidden 占位隐藏 -->
 <div class="mode-wrap mode-hidden" data-mode="notes">
 
-    <!-- 模块二：顶部筛选 -->
-    <div id="notes-filter-bar">
-        <input class="notes-field-input" type="text" data-filter="dateFrom" placeholder="日期起 YYYY.MM.DD">
-        <input class="notes-field-input" type="text" data-filter="dateTo" placeholder="日期止 YYYY.MM.DD">
-        <select class="notes-field-select" data-filter="gameId">
-            <option value="">全部游戏</option>
-        </select>
-        <select class="notes-field-select" data-filter="routeChar">
-            <option value="">全部路线</option>
-        </select>
-        <select class="notes-field-select" data-filter="starFilter">
-            <option value="">评分（星）不限</option>
-            <option value="1">★</option><option value="2">★★</option>
-            <option value="3">★★★</option><option value="4">★★★★</option><option value="5">★★★★★</option>
-        </select>
-        <select class="notes-field-select" data-filter="heartFilter">
-            <option value="">评分（心）不限</option>
-            <option value="1">♥</option><option value="2">♥♥</option>
-            <option value="3">♥♥♥</option><option value="4">♥♥♥♥</option><option value="5">♥♥♥♥♥</option>
-        </select>
-        <label class="notes-check"><input type="checkbox" data-filter="favoriteOnly"> 仅收藏点</label>
-        <label class="notes-check"><input type="checkbox" data-filter="shotOnly"> 仅带截图</label>
-    </div>
+    <!-- 模块二：笔记条目 -->
+    <div class="big-card" id="notes-entry-panel">
+        <div class="annual-card-header">
+            <h2>二、笔记</h2>
+            <button class="annual-card-fold-btn" type="button">▲</button>
+        </div>
+        <div class="annual-card-body">
+            <!-- 顶部筛选 -->
+            <div id="notes-filter-bar">
+                <input class="notes-field-input" type="text" data-filter="dateFrom" placeholder="日期起 YYYY.MM.DD">
+                <input class="notes-field-input" type="text" data-filter="dateTo" placeholder="日期止 YYYY.MM.DD">
+                <select class="notes-field-select" data-filter="gameId">
+                    <option value="">全部游戏</option>
+                </select>
+                <select class="notes-field-select" data-filter="routeChar">
+                    <option value="">全部路线</option>
+                </select>
+                <select class="notes-field-select" data-filter="starFilter">
+                    <option value="">评分（星）不限</option>
+                    <option value="1">★</option><option value="2">★★</option>
+                    <option value="3">★★★</option><option value="4">★★★★</option><option value="5">★★★★★</option>
+                </select>
+                <select class="notes-field-select" data-filter="heartFilter">
+                    <option value="">评分（心）不限</option>
+                    <option value="1">♥</option><option value="2">♥♥</option>
+                    <option value="3">♥♥♥</option><option value="4">♥♥♥♥</option><option value="5">♥♥♥♥♥</option>
+                </select>
+                <label class="notes-check"><input type="checkbox" data-filter="favoriteOnly"> 仅收藏点</label>
+                <label class="notes-check"><input type="checkbox" data-filter="shotOnly"> 仅带截图</label>
+            </div>
 
-    <div class="notes-center-row">
-        <button class="notes-add-btn" data-add-game>+ 添加游戏</button>
-    </div>
+            <div class="notes-center-row">
+                <button class="notes-add-btn" data-add-game>+ 添加游戏</button>
+            </div>
 
-    <!-- 游戏 / 日期 / 路线 / 记录 树渲染容器 -->
-    <div id="notes-list-container"></div>
+            <!-- 游戏 / 日期 / 路线 / 记录 树渲染容器 -->
+            <div id="notes-list-container"></div>
+        </div><!-- /.annual-card-body -->
+    </div>
 
     <!-- 模块三：导出面板 -->
-    <div id="notes-export-panel">
-        <h3>三、导出</h3>
-        <div class="notes-panel-row">
-            <label>导出单位
+    <div class="big-card" id="notes-export-panel">
+        <div class="annual-card-header">
+            <h2>三、导出</h2>
+            <button class="annual-card-fold-btn" type="button">▲</button>
+        </div>
+        <div class="annual-card-body">
+            <div class="notes-panel-row">
+                <span class="text-light-pink">导出单位</span>
                 <select id="notes-export-unit" data-export-setting="unit">
                     <option value="game">游戏</option>
                     <option value="date">日期</option>
                     <option value="role">角色</option>
                 </select>
-            </label>
-            <select id="notes-export-game" data-export-setting="gameId"><option value="">全部游戏</option></select>
-            <select id="notes-export-role" data-export-setting="routeChar"><option value="">全部角色</option></select>
-        </div>
-        <div class="notes-panel-row" id="notes-export-types">
-            <button class="notes-add-chip" data-export-type="immediate">即时感想</button>
-            <button class="notes-add-chip" data-export-type="plot">剧情节点</button>
-            <button class="notes-add-chip" data-export-type="emotion">情感发展</button>
-            <button class="notes-add-chip" data-export-type="heartbeat">心动瞬间</button>
-            <button class="notes-add-chip" data-export-type="ending">结局</button>
-            <button class="notes-add-chip" data-export-type="quote">摘录</button>
-            <button class="notes-add-chip" data-export-type="question">疑问</button>
-            <button class="notes-add-chip" data-export-type="foreshadow">伏笔</button>
-            <button class="notes-add-chip" data-export-type="forecast">预测</button>
-        </div>
-        <div class="notes-panel-row">
-            <label class="notes-check"><input type="checkbox" data-export-setting="gameSummary" checked> 游戏总结</label>
-            <label class="notes-check"><input type="checkbox" data-export-setting="annualSummary" checked> 年度总结</label>
-            <label class="notes-check"><input type="checkbox" data-export-setting="normalQuality"> 普通画质</label>
-        </div>
-        <div class="notes-panel-row">
-            <label>导出尺寸
-                <select data-export-setting="exportSize">
-                    <option value="long-640">640 长图</option>
-                    <option value="long-810" selected>810 长图</option>
-                    <option value="long-1080">1080 长图</option>
-                </select>
-            </label>
-            <button class="notes-backup-btn" data-notes-action="export-image">导出图片</button>
-            <button class="notes-backup-btn" data-notes-action="reset-export">恢复默认设置</button>
-        </div>
+                <select id="notes-export-game" data-export-setting="gameId"><option value="">全部游戏</option></select>
+                <select id="notes-export-role" data-export-setting="routeChar"><option value="">全部角色</option></select>
+                <select id="notes-export-date" data-export-setting="dateId"><option value="">全部日期</option></select>
+            </div>
+            <div class="notes-panel-row" id="notes-export-types">
+                <button class="notes-add-chip" data-export-type="immediate">即时感想</button>
+                <button class="notes-add-chip" data-export-type="plot">剧情节点</button>
+                <button class="notes-add-chip" data-export-type="emotion">情感发展</button>
+                <button class="notes-add-chip" data-export-type="heartbeat">心动瞬间</button>
+                <button class="notes-add-chip" data-export-type="ending">结局</button>
+                <button class="notes-add-chip" data-export-type="quote">摘录</button>
+                <button class="notes-add-chip" data-export-type="question">疑问</button>
+                <button class="notes-add-chip" data-export-type="foreshadow">伏笔</button>
+                <button class="notes-add-chip" data-export-type="forecast">预测</button>
+            </div>
+            <div class="notes-panel-row" id="notes-export-mood"></div>
+            <div class="switch-row">
+                <label class="switch">
+                    <input type="checkbox" data-export-setting="gameSummary" checked>
+                    <span class="slider"></span>
+                </label>
+                <div>
+                    <span class="text-light-pink">游戏总结</span>
+                    <p class="switch-desc">开启后，会根据各个游戏的记录内容分别生成游戏总结报告。默认为开。</p>
+                </div>
+            </div>
+            <div class="switch-row">
+                <label class="switch">
+                    <input type="checkbox" data-export-setting="annualSummary" checked>
+                    <span class="slider"></span>
+                </label>
+                <div>
+                    <span class="text-light-pink">年度总结</span>
+                    <p class="switch-desc">开启后，会根据所有游戏的记录内容生成年度总结报告。默认为开。</p>
+                </div>
+            </div>
+            <div class="switch-row">
+                <label class="switch">
+                    <input type="checkbox" data-export-setting="normalQuality">
+                    <span class="slider"></span>
+                </label>
+                <div>
+                    <span class="text-light-pink">导出普通画质</span>
+                    <p class="switch-desc">iOS 系统存在对内核与总像素的硬性限制，若使用 IOS 设备渲染失败则建议开启，总像素低、图片未超出上限时便可成功生成并导出。</p>
+                </div>
+            </div>
+            <div class="center-btn-block left-align-btn">
+                <button class="notes-backup-btn" data-notes-action="reset-export">恢复默认设置</button>
+            </div>
+            <!-- 颜色选择区域，与 Annual 导出卡一致 -->
+            <div class="color-set-row">
+                <div class="color-item">
+                    <label class="text-light-pink">图片底色</label>
+                    <input type="color" data-export-color="bg" value="#fff7f9">
+                </div>
+                <div class="color-item">
+                    <label class="text-light-pink">标题文字色</label>
+                    <input type="color" data-export-color="title" value="#b33a3a">
+                </div>
+                <div class="color-item">
+                    <label class="text-light-pink">小标题文字色</label>
+                    <input type="color" data-export-color="subtitle" value="#b85878">
+                </div>
+                <div class="color-item">
+                    <label class="text-light-pink">游戏角色名文字色</label>
+                    <input type="color" data-export-color="gameName" value="#000000">
+                </div>
+                <div class="color-item">
+                    <label class="text-light-pink">自定义文本色</label>
+                    <input type="color" data-export-color="customText" value="#c98fac">
+                </div>
+                <div class="color-item">
+                    <label class="text-light-pink">自定义文本边框色</label>
+                    <input type="color" data-export-color="customBorder" value="#eeeeee">
+                </div>
+                <div class="color-item">
+                    <label class="text-light-pink">卡片底色</label>
+                    <input type="color" data-export-color="cardBg" value="#fff7f9">
+                </div>
+                <div class="color-item">
+                    <label class="text-light-pink">图片边框色</label>
+                    <input type="color" data-export-color="imageBorder" value="#f6a5b8">
+                </div>
+            </div>
+            <div class="font-size-set-row">
+                <label for="notes-slider-font">调节自定义文本字号</label>
+                <div id="notes-font-value" class="font-size-value-display">16px</div>
+                <input id="notes-slider-font" type="range" min="14" max="42" step="1" value="16">
+            </div>
+            <div class="size-select">
+                <label class="text-light-pink">导出尺寸：</label>
+                <label><input type="radio" name="notes-export-size" data-export-setting="exportSize" value="long-640">640长图</label>
+                <label><input type="radio" name="notes-export-size" data-export-setting="exportSize" value="long-810" checked>810长图</label>
+                <label><input type="radio" name="notes-export-size" data-export-setting="exportSize" value="long-1080">1080长图</label>
+            </div>
+            <div class="center-btn-block export-btn-wrap">
+                <button class="notes-backup-btn" data-notes-action="export-image">生成并导出图片</button>
+            </div>
+        </div><!-- /.annual-card-body -->
     </div>
 
     <!-- 模块四：备份 / 恢复 / 跨设备迁移 -->
-    <div id="notes-backup-panel">
-        <h3>四、备份</h3>
-        <div class="notes-panel-row">
-            <button class="notes-backup-btn" data-notes-action="export-json">导出 JSON 文件</button>
-            <button class="notes-backup-btn" data-notes-action="import-json">导入 JSON 文件</button>
-            <button class="notes-backup-btn" data-notes-action="copy-string">复制备份串</button>
-            <button class="notes-backup-btn" data-notes-action="paste-string">粘贴备份串</button>
-            <button class="notes-backup-btn" data-notes-action="export-zip">导出 .otomebackup</button>
-            <button class="notes-backup-btn" data-notes-action="import-zip">导入 .otomebackup</button>
-            <button class="notes-backup-btn" data-notes-action="export-year">导出年度归档</button>
-            <button class="notes-backup-btn" data-notes-action="snapshot">创建本地快照</button>
+    <div class="big-card" id="notes-backup-panel">
+        <div class="annual-card-header">
+            <h2>四、备份</h2>
+            <button class="annual-card-fold-btn" type="button">▲</button>
         </div>
-        <div class="notes-panel-row">
-            <button class="notes-backup-btn" data-notes-action="cloud-upload">云端备份</button>
-            <button class="notes-backup-btn" data-notes-action="cloud-status">云端状态</button>
-        </div>
+        <div class="annual-card-body">
+            <div class="notes-panel-row">
+                <button class="notes-backup-btn" data-notes-action="export-json">导出 JSON 文件</button>
+                <button class="notes-backup-btn" data-notes-action="import-json">导入 JSON 文件</button>
+                <button class="notes-backup-btn" data-notes-action="copy-string">复制备份串</button>
+                <button class="notes-backup-btn" data-notes-action="paste-string">粘贴备份串</button>
+                <button class="notes-backup-btn" data-notes-action="export-zip">导出 .otomebackup</button>
+                <button class="notes-backup-btn" data-notes-action="import-zip">导入 .otomebackup</button>
+                <button class="notes-backup-btn" data-notes-action="export-year">导出年度归档</button>
+                <button class="notes-backup-btn" data-notes-action="snapshot">创建本地快照</button>
+            </div>
+            <div class="notes-panel-row">
+                <button class="notes-backup-btn" data-notes-action="cloud-upload">云端备份</button>
+                <button class="notes-backup-btn" data-notes-action="cloud-status">云端状态</button>
+            </div>
+        </div><!-- /.annual-card-body -->
+    </div>
+
+    <!-- Notes 模式悬浮滚动按钮，复用 .float-scroll-btn 样式，逻辑独立 -->
+    <button id="notes-back-to-top-btn" class="float-scroll-btn back-to-add">▲</button>
+    <button id="notes-scroll-to-bottom-btn" class="float-scroll-btn scroll-last-card">▼</button>
+
+    <div class="about-block">
+        <h2>About</h2>
+        <p>由于开发者未接触所有游戏，部分游戏可能缺少隐藏角色。</p>
+        <p>如果发现角色遗漏（若涉及剧透烦请在邮件标题添加预警）、内容错误、功能异常，<br>
+            或有希望新增的作品，欢迎通过邮箱联系。</p>
+        <p class="email-text">Email：<a href="mailto:otomefavlist@163.com">otomefavlist@163.com</a></p>
     </div>
 </div>
 </div> <!-- .wrap 结束 -->
