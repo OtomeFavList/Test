@@ -535,6 +535,8 @@ function bindNotesEvents() {
   wrap.dataset.notesBound = "1";
 
   wrap.addEventListener("click", (e) => {
+    // Notes 内部点击不向 document 冒泡，避免 annual.js 全局委托器把刚打开的选择弹窗误判为遮罩点击而立即关闭
+    e.stopPropagation();
     const fold = e.target.closest("[data-fold]");
     if (fold) {
       const key = fold.dataset.fold;
