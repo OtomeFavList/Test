@@ -364,3 +364,236 @@
   .notes-game-meta-row,
   .notes-game-filter-row { flex-direction: column; align-items: stretch; }
 }
+
+/* 模块二补充：筛选条 */
+.mode-wrap[data-mode="notes"] { position: relative; }
+.notes-filter-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.notes-filter-sep { color: var(--notes-sub, #b85878); }
+.notes-type-chips,
+.notes-mood-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.notes-mood-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* 单游戏筛选面板 */
+.notes-game-filter {
+  margin: 12px 0;
+  padding: 12px;
+  background: var(--notes-bg, #fff7f9);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.notes-game-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* 是/否按钮组 */
+.notes-yn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.notes-yn-btn {
+  min-width: 42px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #b33a3a;
+  border-radius: 8px;
+  background: #fff;
+  color: #b33a3a;
+  font-size: 13px;
+  cursor: pointer;
+}
+.notes-yn-btn.active {
+  background: #b33a3a;
+  color: #fff;
+}
+
+/* 日期年月日滚动调整 */
+.notes-date-wheel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.notes-wheel-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.notes-wheel-btn {
+  width: 22px;
+  height: 22px;
+  border: 1px solid #b33a3a;
+  border-radius: 6px;
+  background: transparent;
+  color: #b33a3a;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.notes-date-wheel-input {
+  width: 56px;
+  padding: 6px 8px;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  background: #fcfcfc;
+  font-size: var(--notes-input-size, 16px);
+  color: var(--notes-text, #000);
+  text-align: center;
+  box-sizing: border-box;
+}
+.notes-date-sep { color: var(--notes-sub, #b85878); font-size: 13px; }
+
+/* 路线行 */
+.notes-route-add-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+/* 记录编辑器 */
+.notes-record-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 8px 0;
+}
+.notes-mood-inline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* 心情弹窗 */
+.notes-mood-panel {
+  position: absolute;
+  z-index: 30;
+  background: #fff;
+  border: 1px solid var(--notes-border, #eee);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(179, 58, 58, 0.18);
+  padding: 12px;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.notes-mood-panel .notes-mood-row { flex-direction: column; }
+.notes-mood-emoji {
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+}
+.notes-mood-emoji:hover { background: var(--notes-bg, #fff7f9); }
+.notes-mood-emoji.active { background: #b33a3a; }
+
+/* 截图选择与拖放区 */
+.notes-shot-drop {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px dashed #f6a5b8;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  flex-wrap: wrap;
+}
+.notes-shot-drop.dragover { background: var(--notes-bg, #fff7f9); border-color: #b33a3a; }
+.notes-shot-hint { font-size: 13px; color: var(--notes-sub, #b85878); }
+.notes-shot-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--notes-img-border, #f6a5b8);
+}
+.notes-shot-remove {
+  border: none;
+  background: transparent;
+  color: #b33a3a;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0 4px;
+}
+
+/* 笔记关联 */
+.notes-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+.notes-link-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.notes-link-chip {
+  border: 1px solid var(--notes-border, #eee);
+  border-radius: 12px;
+  background: var(--notes-bg, #fff7f9);
+  color: var(--notes-sub, #b85878);
+  font-size: 12px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.notes-link-tag {
+  font-size: 12px;
+  color: var(--notes-sub, #b85878);
+}
+.notes-link-picker {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: var(--notes-bg, #fff7f9);
+  border-radius: 10px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+.notes-link-pick { font-size: 13px; }
+
+/* 角色记录数分组展开 */
+.notes-count-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+.notes-count-row { font-size: 12px; color: var(--notes-sub, #b85878); }
+
+/* 关联跳转高亮 */
+.notes-flash { outline: 2px solid #b33a3a; outline-offset: 2px; }
