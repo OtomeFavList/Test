@@ -1,4 +1,4 @@
-// Notes 模式本地持久化层：IndexedDB 主库 + 图片 Blob + 本地快照 + 云端待备份状态。
+// Notes 模式本地持久化层：IndexedDB 主库 + 图片 Blob + 本地快照 + 云端待备份状态
 const NOTES_DB_NAME = "otome-notes-db";
 const NOTES_DB_VERSION = 1;
 const NOTES_MAIN_STORE = "notes";
