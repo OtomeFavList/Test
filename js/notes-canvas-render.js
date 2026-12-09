@@ -1,5 +1,5 @@
-// Notes 模式纯 Canvas 导出：按 游戏/日期/角色单位汇总所选记录，
-// 可选游戏总结、年度总结；只读业务数据，不写回存储；截图 / 立绘加载失败不绘制空白块。
+// Notes 模式纯 Canvas 导出：按 游戏/日期/角色单位汇总所选记录
+// 可选游戏总结、年度总结；只读业务数据，不写回存储；截图/立绘加载失败不绘制空白块
 import NotesDB from "./notes-db.js";
 
 const FONT_SIYUAN = '"Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
