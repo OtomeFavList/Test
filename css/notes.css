@@ -1,0 +1,348 @@
+/* Notes 模式样式 */
+.mode-wrap[data-mode="notes"] {
+  --notes-bg: #fff7f9;
+  --notes-title: #b33a3a;
+  --notes-sub: #b85878;
+  --notes-text: #000000;
+  --notes-custom: #c98fac;
+  --notes-border: #eeeeee;
+  --notes-card: #fff7f9;
+  --notes-img-border: #f6a5b8;
+  --notes-heart: #e895a8;
+  --notes-input-size: 16px;
+  background-color: var(--notes-bg, #fff7f9);
+  color: var(--notes-text, #000);
+  font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  padding: 24px 20px 60px;
+}
+
+/* 顶部筛选 */
+#notes-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: var(--notes-card, #fff7f9);
+  border: 1px solid var(--notes-border, #eee);
+  border-radius: 12px;
+}
+
+#notes-filter-bar .notes-field-input,
+#notes-filter-bar .notes-field-select {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--notes-img-border, #f6a5b8);
+  border-radius: 8px;
+  background: #fff;
+  font-size: var(--notes-input-size, 16px);
+  color: var(--notes-text, #000);
+}
+
+/* 居中添加按钮 */
+.notes-center-row {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.notes-add-btn {
+  height: 40px;
+  padding: 0 24px;
+  border: 1px dashed var(--notes-img-border, #f6a5b8);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--notes-title, #b33a3a);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.notes-add-btn:hover { background: var(--notes-bg, #fff7f9); }
+
+/* 层级块 */
+.notes-game-block,
+.notes-date-block,
+.notes-route-block {
+  margin-bottom: 18px;
+  border: 1px solid var(--notes-border, #eee);
+  border-radius: 14px;
+  background: #fff;
+  padding: 16px;
+}
+
+.notes-date-list,
+.notes-route-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notes-game-header,
+.notes-date-header,
+.notes-route-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.notes-fold-btn {
+  border: none;
+  background: transparent;
+  color: var(--notes-sub, #b85878);
+  font-size: 14px;
+  cursor: pointer;
+  width: 24px;
+  padding: 4px 0;
+}
+
+.notes-del-btn {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: var(--notes-sub, #b85878);
+  font-size: 18px;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+}
+
+.notes-del-btn:hover { color: var(--notes-title, #b33a3a); }
+
+.notes-game-cover {
+  width: 48px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--notes-img-border, #f6a5b8);
+}
+
+.notes-game-title { display: flex; flex-direction: column; gap: 2px; }
+.notes-game-name { font-size: 17px; font-weight: 700; color: var(--notes-text, #000); }
+.notes-game-meta { font-size: 12px; color: var(--notes-sub, #b85878); }
+
+.notes-game-meta-row,
+.notes-game-filter-row,
+.notes-rating-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+/* 表单控件 */
+.notes-field-input,
+.notes-date-input {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--notes-img-border, #f6a5b8);
+  border-radius: 8px;
+  background: #fff;
+  font-size: var(--notes-input-size, 16px);
+  color: var(--notes-text, #000);
+  min-width: 120px;
+}
+
+.notes-field-textarea {
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 12px;
+  border: 1px solid var(--notes-border, #eee);
+  border-radius: 8px;
+  background: #fff;
+  font-size: var(--notes-input-size, 16px);
+  color: var(--notes-text, #000);
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.notes-field-select {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--notes-img-border, #f6a5b8);
+  border-radius: 8px;
+  background: #fff;
+  font-size: var(--notes-input-size, 16px);
+}
+
+.notes-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--notes-sub, #b85878);
+  cursor: pointer;
+}
+
+.notes-completion-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--notes-bg, #fff7f9);
+  border-radius: 10px;
+}
+
+/* 路线头 */
+.notes-route-head {
+  display: flex;
+  gap: 14px;
+  margin: 12px 0;
+}
+
+.notes-route-cover {
+  width: 64px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--notes-img-border, #f6a5b8);
+  flex-shrink: 0;
+}
+
+.notes-cover-placeholder { background: var(--notes-bg, #fff7f9); }
+
+.notes-route-head-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notes-route-name { font-size: 16px; font-weight: 700; }
+.notes-record-count { font-size: 12px; color: var(--notes-sub, #b85878); cursor: pointer; }
+
+/* 记录卡片 */
+.notes-record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.notes-record-card {
+  border: 1px solid var(--notes-border, #eee);
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--notes-bg, #fff7f9);
+}
+
+.notes-record-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.notes-record-type {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--notes-title, #b33a3a);
+}
+
+.notes-fav-tag,
+.notes-mood-tag {
+  font-size: 12px;
+  color: var(--notes-sub, #b85878);
+}
+
+.notes-record-body {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--notes-text, #333);
+  word-break: break-word;
+}
+
+/* 添加记录按钮 */
+.notes-add-record-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.notes-add-chip {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--notes-img-border, #f6a5b8);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--notes-sub, #b85878);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.notes-add-chip:hover { background: var(--notes-bg, #fff7f9); }
+
+/* 评分控件 */
+.notes-rating { display: inline-flex; gap: 4px; }
+
+.notes-rate-star {
+  border: none;
+  background: transparent;
+  color: #d9d9d9;
+  cursor: pointer;
+  padding: 2px;
+  display: inline-flex;
+}
+
+.notes-rate-star.active { color: var(--notes-heart, #e895a8); }
+.notes-rating-label { font-size: 13px; color: var(--notes-sub, #b85878); }
+
+/* 备份、导出面板 */
+#notes-export-panel,
+#notes-backup-panel {
+  margin-top: 28px;
+  padding: 16px;
+  border: 1px solid var(--notes-border, #eee);
+  border-radius: 14px;
+  background: #fff;
+}
+
+#notes-export-panel h3,
+#notes-backup-panel h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: var(--notes-title, #b33a3a);
+}
+
+.notes-panel-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.notes-backup-btn {
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 18px;
+  border: 1px solid var(--notes-img-border, #f6a5b8);
+  background: #fff;
+  color: var(--notes-title, #b33a3a);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.notes-backup-btn:hover { background: var(--notes-bg, #fff7f9); }
+
+.notes-empty-hint {
+  text-align: center;
+  color: var(--notes-sub, #b85878);
+  font-size: 14px;
+  padding: 24px 0;
+}
+
+/* 移动端 */
+@media (max-width: 768px) {
+  .mode-wrap[data-mode="notes"] { padding: 16px 12px 48px; }
+  .notes-game-cover { width: 36px; height: 48px; }
+  .notes-route-cover { width: 48px; height: 64px; }
+  .notes-field-input,
+  .notes-date-input,
+  .notes-field-select { min-width: 0; width: 100%; }
+  .notes-game-meta-row,
+  .notes-game-filter-row { flex-direction: column; align-items: stretch; }
+}
