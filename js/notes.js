@@ -886,7 +886,7 @@ function refreshExportDependent() {
   if (dateSel) dateSel.style.display = unit !== "date" ? "none" : "";
 }
 
-// Notes 模式悬浮滚动按钮：以 big-card 模块为单位前后滚动，复用 .float-scroll-btn 样式
+// Notes 模式悬浮滚动按钮
 function bindNotesFloatScrollButtons() {
   const wrap = $('.mode-wrap[data-mode="notes"]');
   if (!wrap) return;
