@@ -1,6 +1,6 @@
 // Notes 自有云端备份·D1表结构（Cloudflare D1 / SQLite 兼容）
 // 部署：npx wrangler d1 execute otome-notes --file=./worker/schema.sql --remote
-// 说明：只存加密后的结构化数据；图片二进制不上传云端，R2 在本方案中不存放用户截图。
+// 只存加密后的结构化数据；图片二进制不上传云端，R2 在本方案中不存放用户截图
 PRAGMA foreign_keys = ON;
 
 // 空间：一个 Notes 账号对应一个 space
