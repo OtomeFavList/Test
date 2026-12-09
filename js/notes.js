@@ -499,14 +499,13 @@ function bindModalInterceptors() {
   }
 }
 
-// 入口兜底：initNotesModule 若在读取存档处中断、或 wrap 委托器没绑上，仍能打开游戏 / 角色选择弹窗
+// 入口兜底：initNotesModule 若在读取存档处中断、或 wrap 委托器没绑上，仍能打开弹窗
 function bindNotesEntryFallback() {
   if (window.__notesEntryBound) return;
   window.__notesEntryBound = true;
   document.addEventListener("click", (e) => {
     const addGame = e.target.closest("[data-add-game]");
     if (addGame) {
-      // 捕获阶段就拦住，避免继续冒泡到 annual.js 的 document 委托器，被当成遮罩点击而立刻关闭弹窗
       e.stopPropagation();
       openGameModal();
       if (!notesDoc) initNotesModule().catch(() => {});
@@ -1001,7 +1000,7 @@ async function initNotesModule() {
   try {
     await loadDoc();
   } catch (err) {
-    // 存档读取失败（浏览器禁用 IndexedDB、隐私模式等）不让整层初始化中断，用空白文档继续
+    // 存档读取失败不让初始化中断，用空白文档继续
     console.error("[notes] 读取存档失败，改用空白文档", err);
     notesDoc = NotesDB.defaultNotesDoc();
     uiFilter = Object.assign({}, notesDoc.settings);
@@ -1021,7 +1020,7 @@ if (typeof window !== "undefined") {
   window.initNotesModule = initNotesModule;
   window.NotesUI = { renderNotes, addGameToDoc };
   bindNotesEntryFallback();
-  // 不依赖页面脚本的初始化顺序：模块就绪即自初始化，重复调用由 notesInited 拦住
+  // 不依赖页面脚本的初始化顺序
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => { initNotesModule().catch(() => {}); });
   } else {
