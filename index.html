@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="./css/main.css">
     <link rel="stylesheet" href="./css/annual.css">
     <link rel="stylesheet" href="./css/other.css">
+    <link rel="stylesheet" href="./css/notes.css">
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
     </script>
     <!-- games.js 使用动态 import，type="module" 不能移除 -->
@@ -69,6 +70,7 @@
 <div class="mode-switch-wrap">
     <button class="mode-btn active" data-mode="favlist">FavList</button>
     <button class="mode-btn" data-mode="annual">Annual Report</button>
+    <button class="mode-btn" data-mode="notes">Notes</button>
     <button class="mode-btn" data-mode="other">Other</button>
 </div>
 
@@ -814,6 +816,103 @@
     </div>
 </div>
 <!-- Other 模式 wrap 结束 -->
+
+<!-- Notes 模式 wrap，默认 mode-hidden 占位隐藏 -->
+<div class="mode-wrap mode-hidden" data-mode="notes">
+
+    <!-- 模块二：顶部筛选 -->
+    <div id="notes-filter-bar">
+        <input class="notes-field-input" type="text" data-filter="dateFrom" placeholder="日期起 YYYY.MM.DD">
+        <input class="notes-field-input" type="text" data-filter="dateTo" placeholder="日期止 YYYY.MM.DD">
+        <select class="notes-field-select" data-filter="gameId">
+            <option value="">全部游戏</option>
+        </select>
+        <select class="notes-field-select" data-filter="routeChar">
+            <option value="">全部路线</option>
+        </select>
+        <select class="notes-field-select" data-filter="starFilter">
+            <option value="">评分（星）不限</option>
+            <option value="1">★</option><option value="2">★★</option>
+            <option value="3">★★★</option><option value="4">★★★★</option><option value="5">★★★★★</option>
+        </select>
+        <select class="notes-field-select" data-filter="heartFilter">
+            <option value="">评分（心）不限</option>
+            <option value="1">♥</option><option value="2">♥♥</option>
+            <option value="3">♥♥♥</option><option value="4">♥♥♥♥</option><option value="5">♥♥♥♥♥</option>
+        </select>
+        <label class="notes-check"><input type="checkbox" data-filter="favoriteOnly"> 仅收藏点</label>
+        <label class="notes-check"><input type="checkbox" data-filter="shotOnly"> 仅带截图</label>
+    </div>
+
+    <div class="notes-center-row">
+        <button class="notes-add-btn" data-add-game>+ 添加游戏</button>
+    </div>
+
+    <!-- 游戏 / 日期 / 路线 / 记录 树渲染容器 -->
+    <div id="notes-list-container"></div>
+
+    <!-- 模块三：导出面板 -->
+    <div id="notes-export-panel">
+        <h3>三、导出</h3>
+        <div class="notes-panel-row">
+            <label>导出单位
+                <select id="notes-export-unit" data-export-setting="unit">
+                    <option value="game">游戏</option>
+                    <option value="date">日期</option>
+                    <option value="role">角色</option>
+                </select>
+            </label>
+            <select id="notes-export-game" data-export-setting="gameId"><option value="">全部游戏</option></select>
+            <select id="notes-export-role" data-export-setting="routeChar"><option value="">全部角色</option></select>
+        </div>
+        <div class="notes-panel-row" id="notes-export-types">
+            <button class="notes-add-chip" data-export-type="immediate">即时感想</button>
+            <button class="notes-add-chip" data-export-type="plot">剧情节点</button>
+            <button class="notes-add-chip" data-export-type="emotion">情感发展</button>
+            <button class="notes-add-chip" data-export-type="heartbeat">心动瞬间</button>
+            <button class="notes-add-chip" data-export-type="ending">结局</button>
+            <button class="notes-add-chip" data-export-type="quote">摘录</button>
+            <button class="notes-add-chip" data-export-type="question">疑问</button>
+            <button class="notes-add-chip" data-export-type="foreshadow">伏笔</button>
+            <button class="notes-add-chip" data-export-type="forecast">预测</button>
+        </div>
+        <div class="notes-panel-row">
+            <label class="notes-check"><input type="checkbox" data-export-setting="gameSummary" checked> 游戏总结</label>
+            <label class="notes-check"><input type="checkbox" data-export-setting="annualSummary" checked> 年度总结</label>
+            <label class="notes-check"><input type="checkbox" data-export-setting="normalQuality"> 普通画质</label>
+        </div>
+        <div class="notes-panel-row">
+            <label>导出尺寸
+                <select data-export-setting="exportSize">
+                    <option value="long-640">640 长图</option>
+                    <option value="long-810" selected>810 长图</option>
+                    <option value="long-1080">1080 长图</option>
+                </select>
+            </label>
+            <button class="notes-backup-btn" data-notes-action="export-image">导出图片</button>
+            <button class="notes-backup-btn" data-notes-action="reset-export">恢复默认设置</button>
+        </div>
+    </div>
+
+    <!-- 模块四：备份 / 恢复 / 跨设备迁移 -->
+    <div id="notes-backup-panel">
+        <h3>四、备份</h3>
+        <div class="notes-panel-row">
+            <button class="notes-backup-btn" data-notes-action="export-json">导出 JSON 文件</button>
+            <button class="notes-backup-btn" data-notes-action="import-json">导入 JSON 文件</button>
+            <button class="notes-backup-btn" data-notes-action="copy-string">复制备份串</button>
+            <button class="notes-backup-btn" data-notes-action="paste-string">粘贴备份串</button>
+            <button class="notes-backup-btn" data-notes-action="export-zip">导出 .otomebackup</button>
+            <button class="notes-backup-btn" data-notes-action="import-zip">导入 .otomebackup</button>
+            <button class="notes-backup-btn" data-notes-action="export-year">导出年度归档</button>
+            <button class="notes-backup-btn" data-notes-action="snapshot">创建本地快照</button>
+        </div>
+        <div class="notes-panel-row">
+            <button class="notes-backup-btn" data-notes-action="cloud-upload">云端备份</button>
+            <button class="notes-backup-btn" data-notes-action="cloud-status">云端状态</button>
+        </div>
+    </div>
+</div>
 </div> <!-- .wrap 结束 -->
 
 <!-- 快照容器，导出截图专用，不可见 -->
@@ -1293,6 +1392,20 @@ z-index: -999;
                 console.warn("⚠️Other 模块初始化失败，window.initOtherModule仍然未定义");
             }
         }
+        // 初始化 Notes 模块
+        async function safeInitNotes(){
+            let retry = 0;
+            while(typeof window.initNotesModule !== "function" && retry < 20){
+                await new Promise(r=>setTimeout(r,50));
+                retry++;
+            }
+            if(typeof window.initNotesModule === "function"){
+                await window.initNotesModule();
+                console.log("✅Notes 模块已初始化");
+            }else{
+                console.warn("⚠️Notes 模块初始化失败，window.initNotesModule仍然未定义");
+            }
+        }
 
         // 2. 弹窗未关闭期间，在后台完成读存档 + UI + Annual/Other 初始化
         let initDone = false;
@@ -1306,6 +1419,7 @@ z-index: -999;
             }
             await safeInitAnnual();
             await safeInitOther();
+            await safeInitNotes();
             initDone = true;
             // 清掉进度回调，防止内存残留
             window.onGameLoadProgress = null;
@@ -1406,6 +1520,7 @@ z-index: -999;
     const originalTitleText = siteTitleDom.innerText;
     const annualTitleText = "Otome Annual Report";
     const otherTitleText = "Otome Other";
+    const notesTitleText = "Otome Notes";
     btns.forEach(btn=>{
         btn.addEventListener('click',()=>{
             const targetMode = btn.dataset.mode;
@@ -1428,6 +1543,8 @@ z-index: -999;
             }else if(targetMode === "other"){
                 siteTitleDom.innerText = otherTitleText;
                 siteTitleWrap.classList.add("other-active");
+            }else if(targetMode === "notes"){
+                siteTitleDom.innerText = notesTitleText;
             }else{
                 siteTitleDom.innerText = originalTitleText;
             }
@@ -1451,6 +1568,12 @@ z-index: -999;
 <!-- 新增：Other 模式脚本 -->
 <script type="module" src="./js/other.js"></script>
 <script type="module" src="js/other-canvas-render.js"></script>
+<!-- 新增：Notes 模式脚本 -->
+<script type="module" src="./js/notes-db.js"></script>
+<script type="module" src="./js/notes-backup.js"></script>
+<script type="module" src="./js/notes-cloud.js"></script>
+<script type="module" src="./js/notes-canvas-render.js"></script>
+<script type="module" src="./js/notes.js"></script>
 
 <!-- 修改：年度报告全局游戏选择弹窗，body 直接子节点 -->
 <div id="annual-global-game-modal">
