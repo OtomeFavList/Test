@@ -55,6 +55,7 @@ let uiFilter = null;
 const foldSet = new Set();
 let notesAddTarget = null; // { kind: 'game' | 'route', gameId, dateId, routeId }
 let saveTimer = null;
+let notesInited = false;
 
 function $(sel, root) { return (root || document).querySelector(sel); }
 function $all(sel, root) { return Array.from((root || document).querySelectorAll(sel)); }
@@ -366,6 +367,7 @@ function escapeHtml(str) {
 
 // 新增：游戏、日期、路线
 function addGameToDoc(gameId) {
+  if (!notesDoc) { alert("Notes 存档尚未就绪，请刷新页面后重试"); return; }
   const info = findGameById(gameId) || (getCombinedGameList().find((g) => g.id === gameId));
   if (!info) return;
   if (notesDoc.games.some((g) => g.gameId === gameId)) { alert("该游戏已添加"); return; }
@@ -497,10 +499,34 @@ function bindModalInterceptors() {
   }
 }
 
+// 入口兜底：initNotesModule 若在读取存档处中断、或 wrap 委托器没绑上，仍能打开游戏 / 角色选择弹窗
+function bindNotesEntryFallback() {
+  if (window.__notesEntryBound) return;
+  window.__notesEntryBound = true;
+  document.addEventListener("click", (e) => {
+    const addGame = e.target.closest("[data-add-game]");
+    if (addGame) {
+      // 捕获阶段就拦住，避免继续冒泡到 annual.js 的 document 委托器，被当成遮罩点击而立刻关闭弹窗
+      e.stopPropagation();
+      openGameModal();
+      if (!notesDoc) initNotesModule().catch(() => {});
+      return;
+    }
+    const addRoute = e.target.closest("[data-add-route]");
+    if (!addRoute || !notesDoc) return;
+    e.stopPropagation();
+    const date = locateDate(addRoute.dataset.addRoute);
+    if (date) openCharModal(date.id, gameIdOfDate(date.id));
+  }, true);
+}
+
 function openGameModal() {
   notesAddTarget = { kind: "game" };
   const modal = $("#annual-global-game-modal");
-  if (!modal) return;
+  if (!modal) {
+    console.warn("[notes] 页面缺少 #annual-global-game-modal，无法打开游戏搜索弹窗");
+    return;
+  }
   modal.classList.add("active");
   const search = $(".annual-global-search-input", modal);
   if (search) search.value = "";
@@ -514,14 +540,15 @@ function openGameModal() {
 
 function openCharModal(dateId, gameId) {
   notesAddTarget = { kind: "route", dateId, gameId };
-  const game = findGame(gameId);
-  const info = game ? findGameById(game.gameId) : null;
-  if (typeof window.openAnnualGlobalCharModal === "function" && info) {
-    window.openAnnualGlobalCharModal(null, "notesRoute", info);
-  } else {
-    const modal = $("#annual-global-char-modal");
-    if (modal) modal.classList.add("active");
+  const game = notesDoc ? findGame(gameId) : null;
+  const info = (game && findGameById(game.gameId)) || (gameId ? findGameById(gameId) : null);
+  if (typeof window.openAnnualGlobalCharModal === "function") {
+    // info 为空时传 null，退回弹窗自带的游戏列表页，先选游戏再选角色
+    window.openAnnualGlobalCharModal(null, "notesRoute", info || null);
+    return;
   }
+  const modal = $("#annual-global-char-modal");
+  if (modal) modal.classList.add("active");
 }
 
 // 事件委托
@@ -969,7 +996,16 @@ function bindNotesFloatScrollButtons() {
 
 // 初始化
 async function initNotesModule() {
-  await loadDoc();
+  if (notesInited) return;
+  notesInited = true;
+  try {
+    await loadDoc();
+  } catch (err) {
+    // 存档读取失败（浏览器禁用 IndexedDB、隐私模式等）不让整层初始化中断，用空白文档继续
+    console.error("[notes] 读取存档失败，改用空白文档", err);
+    notesDoc = NotesDB.defaultNotesDoc();
+    uiFilter = Object.assign({}, notesDoc.settings);
+  }
   bindNotesEvents();
   bindModalInterceptors();
   bindBackupPanel();
@@ -984,6 +1020,13 @@ async function initNotesModule() {
 if (typeof window !== "undefined") {
   window.initNotesModule = initNotesModule;
   window.NotesUI = { renderNotes, addGameToDoc };
+  bindNotesEntryFallback();
+  // 不依赖页面脚本的初始化顺序：模块就绪即自初始化，重复调用由 notesInited 拦住
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => { initNotesModule().catch(() => {}); });
+  } else {
+    initNotesModule().catch(() => {});
+  }
 }
 
 export { initNotesModule, RECORD_TYPES, MOOD_EMOJIS };
