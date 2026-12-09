@@ -31,13 +31,19 @@
 
 #notes-filter-bar .notes-field-input,
 #notes-filter-bar .notes-field-select {
-  height: 36px;
-  padding: 0 12px;
-  border: 1px solid var(--notes-img-border, #f6a5b8);
-  border-radius: 8px;
-  background: #fff;
+  padding: 6px 10px;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  background: #fcfcfc;
   font-size: var(--notes-input-size, 16px);
   color: var(--notes-text, #000);
+  box-sizing: border-box;
+}
+
+#notes-filter-bar .notes-field-input:focus,
+#notes-filter-bar .notes-field-select:focus {
+  outline: none;
+  border-color: #f6a5b8;
 }
 
 /* 居中添加按钮 */
@@ -48,17 +54,18 @@
 }
 
 .notes-add-btn {
-  height: 40px;
-  padding: 0 24px;
-  border: 1px dashed var(--notes-img-border, #f6a5b8);
-  border-radius: 20px;
-  background: #fff;
-  color: var(--notes-title, #b33a3a);
+  padding: 10px 18px;
+  min-height: 42px;
   font-size: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #b33a3a;
+  color: #fff;
   cursor: pointer;
+  transition: 0.2s;
 }
 
-.notes-add-btn:hover { background: var(--notes-bg, #fff7f9); }
+.notes-add-btn:hover { background: #992e2e; }
 
 /* 层级块 */
 .notes-game-block,
@@ -86,28 +93,33 @@
   gap: 10px;
 }
 
-.notes-fold-btn {
-  border: none;
+.notes-fold-btn,
+.notes-del-btn {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #b33a3a;
+  border-radius: 8px;
   background: transparent;
-  color: var(--notes-sub, #b85878);
-  font-size: 14px;
+  font-size: 20px;
+  color: #b33a3a;
   cursor: pointer;
-  width: 24px;
-  padding: 4px 0;
+  padding: 0;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .notes-del-btn {
   margin-left: auto;
-  border: none;
-  background: transparent;
-  color: var(--notes-sub, #b85878);
-  font-size: 18px;
-  cursor: pointer;
-  width: 28px;
-  height: 28px;
 }
 
-.notes-del-btn:hover { color: var(--notes-title, #b33a3a); }
+.notes-fold-btn:hover,
+.notes-del-btn:hover {
+  background: #992e2e;
+  color: #fff;
+}
 
 .notes-game-cover {
   width: 48px;
@@ -133,23 +145,31 @@
 
 /* 表单控件 */
 .notes-field-input,
-.notes-date-input {
-  height: 36px;
-  padding: 0 12px;
-  border: 1px solid var(--notes-img-border, #f6a5b8);
-  border-radius: 8px;
-  background: #fff;
+.notes-date-input,
+.notes-field-select {
+  padding: 6px 10px;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  background: #fcfcfc;
   font-size: var(--notes-input-size, 16px);
   color: var(--notes-text, #000);
   min-width: 120px;
+  box-sizing: border-box;
+}
+
+.notes-field-input:focus,
+.notes-date-input:focus,
+.notes-field-select:focus {
+  outline: none;
+  border-color: #f6a5b8;
 }
 
 .notes-field-textarea {
   width: 100%;
   min-height: 60px;
-  padding: 10px 12px;
+  padding: 8px 10px;
   border: 1px solid var(--notes-border, #eee);
-  border-radius: 8px;
+  border-radius: 6px;
   background: #fff;
   font-size: var(--notes-input-size, 16px);
   color: var(--notes-text, #000);
@@ -157,13 +177,9 @@
   box-sizing: border-box;
 }
 
-.notes-field-select {
-  height: 36px;
-  padding: 0 12px;
-  border: 1px solid var(--notes-img-border, #f6a5b8);
-  border-radius: 8px;
-  background: #fff;
-  font-size: var(--notes-input-size, 16px);
+.notes-field-textarea:focus {
+  outline: none;
+  border-color: #f6a5b8;
 }
 
 .notes-check {
@@ -183,6 +199,21 @@
   padding: 12px;
   background: var(--notes-bg, #fff7f9);
   border-radius: 10px;
+}
+
+.notes-game-completion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.notes-route-completion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
 }
 
 /* 路线头 */
@@ -265,19 +296,20 @@
 .notes-add-chip {
   height: 32px;
   padding: 0 14px;
-  border: 1px solid var(--notes-img-border, #f6a5b8);
+  border: 1px solid #b33a3a;
   border-radius: 16px;
   background: #fff;
-  color: var(--notes-sub, #b85878);
+  color: #b33a3a;
   font-size: 13px;
   cursor: pointer;
+  transition: 0.2s;
 }
 
 .notes-add-chip:hover { background: var(--notes-bg, #fff7f9); }
 
 .notes-add-chip.active {
-  background: var(--notes-sub, #b85878);
-  border-color: var(--notes-sub, #b85878);
+  background: #b33a3a;
+  border-color: #b33a3a;
   color: #fff;
 }
 
@@ -322,17 +354,18 @@
 }
 
 .notes-backup-btn {
-  height: 36px;
-  padding: 0 18px;
-  border-radius: 18px;
-  border: 1px solid var(--notes-img-border, #f6a5b8);
-  background: #fff;
-  color: var(--notes-title, #b33a3a);
-  font-size: 14px;
+  padding: 10px 18px;
+  min-height: 42px;
+  font-size: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #b33a3a;
+  color: #fff;
   cursor: pointer;
+  transition: 0.2s;
 }
 
-.notes-backup-btn:hover { background: var(--notes-bg, #fff7f9); }
+.notes-backup-btn:hover { background: #992e2e; }
 
 .notes-empty-hint {
   text-align: center;
