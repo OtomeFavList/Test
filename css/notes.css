@@ -12,7 +12,6 @@
   --notes-input-size: 16px;
   background-color: var(--notes-bg, #fff7f9);
   color: var(--notes-text, #000);
-  font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   padding: 24px 20px 60px;
 }
 
@@ -23,10 +22,6 @@
   gap: 12px;
   align-items: center;
   margin-bottom: 20px;
-  padding: 16px;
-  background: var(--notes-card, #fff7f9);
-  border: 1px solid var(--notes-border, #eee);
-  border-radius: 12px;
 }
 
 #notes-filter-bar .notes-field-input,
@@ -328,23 +323,7 @@
 .notes-rate-star.active { color: var(--notes-heart, #e895a8); }
 .notes-rating-label { font-size: 13px; color: var(--notes-sub, #b85878); }
 
-/* 备份、导出面板 */
-#notes-export-panel,
-#notes-backup-panel {
-  margin-top: 28px;
-  padding: 16px;
-  border: 1px solid var(--notes-border, #eee);
-  border-radius: 14px;
-  background: #fff;
-}
-
-#notes-export-panel h3,
-#notes-backup-panel h3 {
-  margin: 0 0 12px;
-  font-size: 16px;
-  color: var(--notes-title, #b33a3a);
-}
-
+/* 导出 / 备份卡片容器复用全局 .big-card + .annual-card-header + .annual-card-body */
 .notes-panel-row {
   display: flex;
   flex-wrap: wrap;
