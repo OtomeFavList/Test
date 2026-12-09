@@ -275,6 +275,12 @@
 
 .notes-add-chip:hover { background: var(--notes-bg, #fff7f9); }
 
+.notes-add-chip.active {
+  background: var(--notes-sub, #b85878);
+  border-color: var(--notes-sub, #b85878);
+  color: #fff;
+}
+
 /* 评分控件 */
 .notes-rating { display: inline-flex; gap: 4px; }
 
