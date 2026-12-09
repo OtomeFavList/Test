@@ -886,7 +886,7 @@ function refreshExportDependent() {
   if (dateSel) dateSel.style.display = unit !== "date" ? "none" : "";
 }
 
-// 模块一：全局角色显示开关
+// 模块一：全局角色显示开关，复用 FavList/Other 同款开关与剧透弹窗流程
 function bindNotesGlobalSwitches() {
   const wrap = $('.mode-wrap[data-mode="notes"]');
   if (!wrap) return;
