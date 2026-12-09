@@ -90,6 +90,38 @@ function persistSettings() {
   scheduleSave();
 }
 
+function toggleList(list, key) {
+  return list.includes(key) ? list.filter((k) => k !== key) : [...list, key];
+}
+
+function populateChips() {
+  const typeBar = $("#notes-filter-types");
+  if (typeBar) {
+    typeBar.innerHTML = RECORD_TYPES.map((t) =>
+      `<button class="notes-add-chip" data-filter-type="${t.key}">${t.label}</button>`).join("");
+  }
+  const moodBar = $("#notes-filter-mood");
+  if (moodBar) {
+    moodBar.innerHTML = MOOD_EMOJIS.map((m) =>
+      `<button class="notes-add-chip" data-filter-mood="${m}">${escapeHtml(m)}</button>`).join("");
+  }
+  const moodExport = $("#notes-export-mood");
+  if (moodExport) {
+    moodExport.innerHTML = MOOD_EMOJIS.map((m) =>
+      `<button class="notes-add-chip" data-export-mood="${m}">${escapeHtml(m)}</button>`).join("");
+  }
+  syncChipStates();
+}
+
+function syncChipStates() {
+  const types = uiFilter.selectedTypes || [];
+  const moods = uiFilter.moodFilter || [];
+  $all("[data-filter-type]").forEach((b) => b.classList.toggle("active", types.includes(b.dataset.filterType)));
+  $all("[data-filter-mood]").forEach((b) => b.classList.toggle("active", moods.includes(b.dataset.filterMood)));
+  $all("[data-export-type]").forEach((b) => b.classList.toggle("active", types.includes(b.dataset.exportType)));
+  $all("[data-export-mood]").forEach((b) => b.classList.toggle("active", moods.includes(b.dataset.exportMood)));
+}
+
 // 树定位
 function findGame(gameId) { return notesDoc.games.find((g) => g.id === gameId); }
 function findDate(game, dateId) { return (game.dates || []).find((d) => d.id === dateId); }
@@ -107,6 +139,8 @@ function recordMatchesFilter(record, route, date, game, filter) {
   if (filter.heartFilter && record.heart !== Number(filter.heartFilter)) return false;
   if (filter.favoriteOnly && !record.favorite) return false;
   if (filter.shotOnly && !record.shot) return false;
+  if (filter.dateId && date.id !== filter.dateId) return false;
+  if (filter.routeChar && route.id !== filter.routeChar) return false;
   if (filter.dateFrom && (date.dateStr || "") < filter.dateFrom) return false;
   if (filter.dateTo && (date.dateStr || "") > filter.dateTo) return false;
   return true;
@@ -521,6 +555,21 @@ function bindNotesEvents() {
     }
     const addRec = e.target.closest("[data-add-record]");
     if (addRec) { openRecordEditor(addRec.dataset.addRecord, addRec.dataset.type); return; }
+    const fType = e.target.closest("[data-filter-type]");
+    if (fType) {
+      uiFilter.selectedTypes = toggleList(uiFilter.selectedTypes || [], fType.dataset.filterType);
+      persistSettings(); syncChipStates(); renderNotes(); return;
+    }
+    const fMood = e.target.closest("[data-filter-mood]");
+    if (fMood) {
+      uiFilter.moodFilter = toggleList(uiFilter.moodFilter || [], fMood.dataset.filterMood);
+      persistSettings(); syncChipStates(); renderNotes(); return;
+    }
+    const eMood = e.target.closest("[data-export-mood]");
+    if (eMood) {
+      uiFilter.moodFilter = toggleList(uiFilter.moodFilter || [], eMood.dataset.exportMood);
+      persistSettings(); syncChipStates(); return;
+    }
     const delGame = e.target.closest("[data-del-game]");
     if (delGame) { if (confirm("确定删除该游戏及其全部记录？")) { deleteGame(delGame.dataset.delGame); } return; }
     const delDate = e.target.closest("[data-del-date]");
@@ -685,7 +734,7 @@ function bindBackupPanel() {
         Object.assign(uiFilter, defaults);
         Object.assign(notesDoc.settings, defaults);
         persistSettings();
-        bindExportPanel();
+        syncExportControlStates();
         renderNotes();
       }
       else if (action === "cloud-upload") await NotesCloud.uploadVersion();
@@ -734,33 +783,97 @@ function bindExportPanel() {
       const key = el.dataset.exportSetting;
       uiFilter[key] = el.type === "checkbox" ? el.checked : el.value;
       persistSettings();
+      if (key === "gameId") refreshExportDependent();
     });
   });
   $all("[data-export-type]", wrap).forEach((chip) => {
     chip.addEventListener("click", () => {
       const key = chip.dataset.exportType;
-      const list = uiFilter.selectedTypes || [];
-      uiFilter.selectedTypes = list.includes(key) ? list.filter((t) => t !== key) : [...list, key];
-      chip.classList.toggle("active");
+      uiFilter.selectedTypes = toggleList(uiFilter.selectedTypes || [], key);
+      persistSettings();
+      syncChipStates();
+    });
+  });
+  $all("[data-export-color]", wrap).forEach((input) => {
+    const key = input.dataset.exportColor;
+    if (uiFilter.colors && uiFilter.colors[key]) input.value = uiFilter.colors[key];
+    input.addEventListener("input", () => {
+      uiFilter.colors = uiFilter.colors || {};
+      uiFilter.colors[key] = input.value;
       persistSettings();
     });
   });
+  const fontRange = $("#notes-slider-font");
+  const fontValue = $("#notes-font-value");
+  if (fontRange) {
+    fontRange.value = uiFilter.customTextFontSize || 16;
+    if (fontValue) fontValue.textContent = (uiFilter.customTextFontSize || 16) + "px";
+    fontRange.addEventListener("input", () => {
+      uiFilter.customTextFontSize = Number(fontRange.value);
+      if (fontValue) fontValue.textContent = fontRange.value + "px";
+      persistSettings();
+    });
+  }
+  refreshExportDependent();
+}
+
+function syncExportControlStates() {
+  const wrap = $('.mode-wrap[data-mode="notes"]');
+  $all("[data-export-setting]", wrap).forEach((el) => {
+    const key = el.dataset.exportSetting;
+    if (el.type === "checkbox") el.checked = !!uiFilter[key];
+    else el.value = uiFilter[key] == null ? "" : uiFilter[key];
+  });
+  const fontRange = $("#notes-slider-font");
+  const fontValue = $("#notes-font-value");
+  if (fontRange) fontRange.value = uiFilter.customTextFontSize || 16;
+  if (fontValue) fontValue.textContent = (uiFilter.customTextFontSize || 16) + "px";
+  $all("[data-export-color]", wrap).forEach((input) => {
+    const key = input.dataset.exportColor;
+    if (uiFilter.colors && uiFilter.colors[key]) input.value = uiFilter.colors[key];
+  });
+  syncChipStates();
   refreshExportDependent();
 }
 
 function refreshExportDependent() {
   const gameSel = $("#notes-export-game");
-  if (gameSel) {
-    gameSel.innerHTML = `<option value="">全部游戏</option>` + notesDoc.games
-      .map((g) => `<option value="${g.id}">${escapeHtml(g.gameName)}</option>`).join("");
-  }
   const roleSel = $("#notes-export-role");
-  if (roleSel) {
-    const roles = new Map();
-    notesDoc.games.forEach((g) => (g.dates || []).forEach((d) => (d.routes || []).forEach((r) => roles.set(r.id, r.charName || "共通线"))));
-    roleSel.innerHTML = `<option value="">全部角色</option>` +
-      [...roles.entries()].map(([id, name]) => `<option value="${id}">${escapeHtml(name)}</option>`).join("");
+  const dateSel = $("#notes-export-date");
+  const unitSel = $("#notes-export-unit");
+  const unit = uiFilter.unit || "game";
+  if (unitSel) unitSel.value = unit;
+
+  const sortedGames = [...notesDoc.games].sort((a, b) => (a.gameName || "").localeCompare(b.gameName || "", "zh-CN"));
+  if (gameSel) {
+    gameSel.innerHTML = `<option value="">全部游戏</option>` + sortedGames
+      .map((g) => `<option value="${g.id}">${escapeHtml(g.gameName)}</option>`).join("");
+    gameSel.value = uiFilter.gameId || "";
   }
+  const roles = new Map();
+  notesDoc.games.forEach((g) => {
+    if (uiFilter.gameId && g.id !== uiFilter.gameId) return;
+    (g.dates || []).forEach((d) => (d.routes || []).forEach((r) => roles.set(r.id, r.charName || "共通线")));
+  });
+  const sortedRoles = [...roles.entries()].sort((a, b) => a[1].localeCompare(b[1], "zh-CN"));
+  if (roleSel) {
+    roleSel.innerHTML = `<option value="">全部角色</option>` + sortedRoles
+      .map(([id, name]) => `<option value="${id}">${escapeHtml(name)}</option>`).join("");
+    roleSel.value = uiFilter.routeChar || "";
+  }
+  const dates = new Map();
+  notesDoc.games.forEach((g) => (g.dates || []).forEach((d) =>
+    dates.set(d.id, `${g.gameName} · ${d.dateStr || "未填日期"}`)));
+  const sortedDates = [...dates.entries()].sort((a, b) => a[1].localeCompare(b[1], "zh-CN"));
+  if (dateSel) {
+    dateSel.innerHTML = `<option value="">全部日期</option>` + sortedDates
+      .map(([id, label]) => `<option value="${id}">${escapeHtml(label)}</option>`).join("");
+    dateSel.value = uiFilter.dateId || "";
+  }
+
+  if (gameSel) gameSel.style.display = unit === "date" ? "none" : "";
+  if (roleSel) roleSel.style.display = unit !== "role" ? "none" : "";
+  if (dateSel) dateSel.style.display = unit !== "date" ? "none" : "";
 }
 
 // 初始化
@@ -770,6 +883,7 @@ async function initNotesModule() {
   bindModalInterceptors();
   bindBackupPanel();
   bindExportPanel();
+  populateChips();
   renderNotes();
   NotesDB.requestPersistentStorage().catch(() => {});
 }
