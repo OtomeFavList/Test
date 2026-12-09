@@ -819,11 +819,10 @@
 
 <!-- Notes 模式 wrap，默认 mode-hidden 占位隐藏 -->
 <div class="mode-wrap mode-hidden" data-mode="notes">
-
     <!-- 模块二：笔记条目 -->
     <div class="big-card" id="notes-entry-panel">
         <div class="annual-card-header">
-            <h2>二、笔记</h2>
+            <h2>二、Notes</h2>
             <button class="annual-card-fold-btn" type="button">▲</button>
         </div>
         <div class="annual-card-body">
@@ -855,7 +854,7 @@
                 <button class="notes-add-btn" data-add-game>+ 添加游戏</button>
             </div>
 
-            <!-- 游戏 / 日期 / 路线 / 记录 树渲染容器 -->
+            <!-- 游戏、日期、路线、记录树渲染容器 -->
             <div id="notes-list-container"></div>
         </div><!-- /.annual-card-body -->
     </div>
@@ -897,7 +896,7 @@
                 </label>
                 <div>
                     <span class="text-light-pink">游戏总结</span>
-                    <p class="switch-desc">开启后，会根据各个游戏的记录内容分别生成游戏总结报告。默认为开。</p>
+                    <p class="switch-desc">开启后，会根据各个游戏的记录内容分别生成游戏总结报告。</p>
                 </div>
             </div>
             <div class="switch-row">
@@ -907,7 +906,7 @@
                 </label>
                 <div>
                     <span class="text-light-pink">年度总结</span>
-                    <p class="switch-desc">开启后，会根据所有游戏的记录内容生成年度总结报告。默认为开。</p>
+                    <p class="switch-desc">开启后，会根据所有游戏的记录内容生成年度总结报告。</p>
                 </div>
             </div>
             <div class="switch-row">
@@ -923,7 +922,7 @@
             <div class="center-btn-block left-align-btn">
                 <button class="notes-backup-btn" data-notes-action="reset-export">恢复默认设置</button>
             </div>
-            <!-- 颜色选择区域，与 Annual 导出卡一致 -->
+            <!-- 颜色选择区域 -->
             <div class="color-set-row">
                 <div class="color-item">
                     <label class="text-light-pink">图片底色</label>
@@ -975,7 +974,7 @@
         </div><!-- /.annual-card-body -->
     </div>
 
-    <!-- 模块四：备份 / 恢复 / 跨设备迁移 -->
+    <!-- 模块四：备份、恢复、跨设备迁移 -->
     <div class="big-card" id="notes-backup-panel">
         <div class="annual-card-header">
             <h2>四、备份</h2>
@@ -999,7 +998,7 @@
         </div><!-- /.annual-card-body -->
     </div>
 
-    <!-- Notes 模式悬浮滚动按钮，复用 .float-scroll-btn 样式，逻辑独立 -->
+    <!-- Notes 模式悬浮滚动按钮 -->
     <button id="notes-back-to-top-btn" class="float-scroll-btn back-to-add">▲</button>
     <button id="notes-scroll-to-bottom-btn" class="float-scroll-btn scroll-last-card">▼</button>
 
