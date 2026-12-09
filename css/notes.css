@@ -323,7 +323,7 @@
 .notes-rate-star.active { color: var(--notes-heart, #e895a8); }
 .notes-rating-label { font-size: 13px; color: var(--notes-sub, #b85878); }
 
-/* 导出 / 备份卡片容器复用全局 .big-card + .annual-card-header + .annual-card-body */
+/* 导出、备份卡片容器 */
 .notes-panel-row {
   display: flex;
   flex-wrap: wrap;
