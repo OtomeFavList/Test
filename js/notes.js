@@ -542,6 +542,15 @@ function bindNotesEvents() {
       renderNotes();
       return;
     }
+    const cardFold = e.target.closest(".annual-card-fold-btn");
+    if (cardFold) {
+      const card = cardFold.closest(".big-card");
+      if (card) {
+        const folded = card.classList.toggle("annual-folded");
+        cardFold.textContent = folded ? "▼" : "▲";
+      }
+      return;
+    }
     const addGame = e.target.closest("[data-add-game]");
     if (addGame) { openGameModal(); return; }
     const addDate = e.target.closest("[data-add-date]");
@@ -822,6 +831,7 @@ function syncExportControlStates() {
   $all("[data-export-setting]", wrap).forEach((el) => {
     const key = el.dataset.exportSetting;
     if (el.type === "checkbox") el.checked = !!uiFilter[key];
+    else if (el.type === "radio") el.checked = el.value == uiFilter[key];
     else el.value = uiFilter[key] == null ? "" : uiFilter[key];
   });
   const fontRange = $("#notes-slider-font");
@@ -876,6 +886,52 @@ function refreshExportDependent() {
   if (dateSel) dateSel.style.display = unit !== "date" ? "none" : "";
 }
 
+// Notes 模式悬浮滚动按钮：以 big-card 模块为单位前后滚动，复用 .float-scroll-btn 样式
+function bindNotesFloatScrollButtons() {
+  const wrap = $('.mode-wrap[data-mode="notes"]');
+  if (!wrap) return;
+  const upBtn = $("#notes-back-to-top-btn");
+  const downBtn = $("#notes-scroll-to-bottom-btn");
+  const EMPTY_MODULE_HEIGHT = 140;
+  const modules = () => Array.from(wrap.querySelectorAll(".big-card"));
+  const isEmptyModule = (m) => !m || m.getBoundingClientRect().height < EMPTY_MODULE_HEIGHT;
+  const currentIndex = () => {
+    const mods = modules();
+    if (!mods.length) return -1;
+    const viewCenter = window.scrollY + window.innerHeight / 2;
+    for (let i = 0; i < mods.length; i++) {
+      if (isEmptyModule(mods[i])) continue;
+      const top = mods[i].getBoundingClientRect().top + window.scrollY;
+      const bottom = top + mods[i].getBoundingClientRect().height;
+      if (viewCenter >= top && viewCenter <= bottom) return i;
+    }
+    return 0;
+  };
+  if (upBtn) {
+    upBtn.addEventListener("click", () => {
+      const mods = modules();
+      const idx = currentIndex();
+      if (idx < 0) return;
+      for (let i = idx - 1; i >= 0; i--) {
+        if (!isEmptyModule(mods[i])) { mods[i].scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+  if (downBtn) {
+    downBtn.addEventListener("click", () => {
+      const mods = modules();
+      const idx = currentIndex();
+      if (idx < 0) return;
+      for (let i = idx + 1; i < mods.length; i++) {
+        if (!isEmptyModule(mods[i])) { mods[i].scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+      }
+      const last = mods[mods.length - 1];
+      if (last) last.scrollIntoView({ behavior: "smooth", block: "end" });
+    });
+  }
+}
+
 // 初始化
 async function initNotesModule() {
   await loadDoc();
@@ -883,6 +939,7 @@ async function initNotesModule() {
   bindModalInterceptors();
   bindBackupPanel();
   bindExportPanel();
+  bindNotesFloatScrollButtons();
   populateChips();
   renderNotes();
   NotesDB.requestPersistentStorage().catch(() => {});
