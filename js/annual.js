@@ -4071,6 +4071,8 @@ export function initAnnualModule(){
                 if (charModalLocal.hideChar) {
                     charModalLocal.hideChar = false;
                     el.checked = false;
+                    saveCharModalLocalSwitches(charModalCurrentGameId);
+                    renderCharModalCharList();
                 } else {
                     const apply = () => {
                         charModalLocal.hideChar = true;
@@ -4088,6 +4090,8 @@ export function initAnnualModule(){
                 if (charModalLocal.fdChar) {
                     charModalLocal.fdChar = false;
                     el.checked = false;
+                    saveCharModalLocalSwitches(charModalCurrentGameId);
+                    renderCharModalCharList();
                 } else {
                     const apply = () => {
                         charModalLocal.fdChar = true;
@@ -4106,6 +4110,8 @@ export function initAnnualModule(){
                 if (charModalLocal.fdSubChar) {
                     charModalLocal.fdSubChar = false;
                     el.checked = false;
+                    saveCharModalLocalSwitches(charModalCurrentGameId);
+                    renderCharModalCharList();
                 } else {
                     const apply = () => {
                         charModalLocal.fdSubChar = true;
@@ -4184,6 +4190,8 @@ export function initAnnualModule(){
                 if (cpModalLocal.hideChar) {
                     cpModalLocal.hideChar = false;
                     el.checked = false;
+                    saveCpModalLocalSwitches(cpModalCurrentGameId);
+                    renderCpModalFemaleList();
                 } else {
                     const apply = () => {
                         cpModalLocal.hideChar = true;
@@ -4201,6 +4209,8 @@ export function initAnnualModule(){
                 if (cpModalLocal.fdChar) {
                     cpModalLocal.fdChar = false;
                     el.checked = false;
+                    saveCpModalLocalSwitches(cpModalCurrentGameId);
+                    renderCpModalFemaleList();
                 } else {
                     const apply = () => {
                         cpModalLocal.fdChar = true;
@@ -4218,6 +4228,8 @@ export function initAnnualModule(){
                 if (cpModalLocal.fdSubChar) {
                     cpModalLocal.fdSubChar = false;
                     el.checked = false;
+                    saveCpModalLocalSwitches(cpModalCurrentGameId);
+                    renderCpModalFemaleList();
                 } else {
                     const apply = () => {
                         cpModalLocal.fdSubChar = true;
