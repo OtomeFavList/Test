@@ -3076,7 +3076,6 @@ function renderCpModalFemaleList() {
         return (isSub && showSub) || (isHidden && showHide) || (isFD && showFD) || (isFdSub && showFdSub);
     });
     const femaleChars = chars.filter(c => c.gender === "female");
-    const maleChars = chars.filter(c => c.gender === "male");
     const { sortFilterOptionList } = window.Core || {};
     const sortByName = (arr) => {
         if (typeof sortFilterOptionList === 'function') {
@@ -3086,7 +3085,7 @@ function renderCpModalFemaleList() {
         return [...arr].sort((a, b) => a.name.localeCompare(b.name, "zh-CN"));
     };
     const sortedFemales = sortByName(femaleChars);
-    const sortedMales = sortByName(maleChars);
+    const sortedPartners = (excludeId) => sortByName(chars.filter(c => c.id !== excludeId));
 
     // 渲染单个角色卡片 HTML，女主/男主共用
     function renderCharCardHtml(char, imgKey, allSrc, nameList, totalNames, nameIdx, displayName,
@@ -3207,7 +3206,8 @@ function renderCpModalFemaleList() {
             maleWrap.className = "annual-cp-male-select-wrap";
             maleWrap.dataset.fid = fChar.id;
             let maleListHtml = `<div class="annual-cp-male-title">为【${fChar.name}】选择角色</div><div class="annual-cp-male-list">`;
-            sortedMales.forEach(mChar=>{
+            const partnerChars = sortedPartners(fChar.id);
+            partnerChars.forEach(mChar=>{
                 if(!mChar) return;
                 const mImgKey = `${cpModalCurrentGameId}-${mChar.id}`;
                 if (!annualCpImgIndex.has(mImgKey)) annualCpImgIndex.set(mImgKey, 0);
@@ -3236,7 +3236,7 @@ function renderCpModalFemaleList() {
             // 绑定男主立绘/名字切换 + 点击保存
             maleWrap.querySelectorAll(".annual-cp-male-item").forEach(maleItem=>{
                 const mCharId = maleItem.dataset.mid;
-                const mChar = sortedMales.find(c=>c.id === mCharId);
+                const mChar = partnerChars.find(c=>c.id === mCharId);
                 if(!mChar) return;
                 const mImgKey = `${cpModalCurrentGameId}-${mCharId}`;
                 const mAllSrc = getAnnualCpAvailImages(mChar);
