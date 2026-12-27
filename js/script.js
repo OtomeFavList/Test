@@ -319,6 +319,7 @@ export function initPage(Core = {}) {
             const state = gameItem.cpEditState.find(s=>s.femaleId === fChar.id);
             if(!state) return;
             const draftMap = tempCpDraftMap[fChar.id];
+            const partnerChars = allChars.filter(c => c.id !== fChar.id);
 
             const imgsUnitList = getAvailableCharImages(fChar, appData.globalHideChar, appData.globalFD, gameItem.localHideChar, gameItem.localFD);
             let allSrc = [];
@@ -389,7 +390,7 @@ export function initPage(Core = {}) {
                 <div class="cp-male-select-wrap" data-fid="${fChar.id}">
                     <div class="cp-male-title">为【${fChar.name}】选择角色</div>
                     <div class="cp-male-list">
-                        ${maleChars.map(mChar=>{
+                        ${partnerChars.map(mChar=>{
                             const mImgs = getAvailableCharImages(mChar, appData.globalHideChar, appData.globalFD, gameItem.localHideChar, gameItem.localFD);
                             let mSrcArr = [];
                             mImgs.forEach(u=>mSrcArr.push(...u.srcList));
