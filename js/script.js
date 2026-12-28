@@ -319,7 +319,7 @@ export function initPage(Core = {}) {
             const state = gameItem.cpEditState.find(s=>s.femaleId === fChar.id);
             if(!state) return;
             const draftMap = tempCpDraftMap[fChar.id];
-            const partnerChars = allChars.filter(c => c.id !== fChar.id);
+            const partnerChars = allChars.filter(c => c.id !== fChar.id && !c.cpOnlyFemale);
 
             const imgsUnitList = getAvailableCharImages(fChar, appData.globalHideChar, appData.globalFD, gameItem.localHideChar, gameItem.localFD);
             let allSrc = [];
