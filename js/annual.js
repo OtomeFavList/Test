@@ -3085,7 +3085,7 @@ function renderCpModalFemaleList() {
         return [...arr].sort((a, b) => a.name.localeCompare(b.name, "zh-CN"));
     };
     const sortedFemales = sortByName(femaleChars);
-    const sortedPartners = (excludeId) => sortByName(chars.filter(c => c.id !== excludeId));
+    const sortedPartners = (excludeId) => sortByName(chars.filter(c => c.id !== excludeId && !c.cpOnlyFemale));
 
     // 渲染单个角色卡片 HTML，女主/男主共用
     function renderCharCardHtml(char, imgKey, allSrc, nameList, totalNames, nameIdx, displayName,
