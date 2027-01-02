@@ -272,13 +272,15 @@ function renderGameBlock(game) {
         <span class="notes-game-name">${escapeHtml(game.gameName)}</span>
         <span class="notes-game-meta">${totalRecords} 条记录 · ${totalFav} 收藏点</span>
       </div>
-      <button class="notes-fold-btn" data-fold="g:${game.id}">${gameOpen ? "▼" : "▲"}</button>
-      <button class="notes-del-btn" data-del-game="${game.id}">×</button>
+      <div class="notes-head-btns">
+        <button class="notes-fold-btn" data-fold="g:${game.id}">${gameOpen ? "▼" : "▲"}</button>
+        <button class="notes-del-btn" data-del-game="${game.id}">×</button>
+      </div>
     </div>
     ${gameOpen ? `
       <div class="notes-game-meta-row">
-        <input class="notes-field-input" data-game-field="startDate" value="${escapeHtml(game.startDate || "")}" placeholder="开始日期">
-        <input class="notes-field-input" data-game-field="endDate" value="${escapeHtml(game.endDate || "")}" placeholder="结束日期">
+        <input class="notes-field-input" type="date" data-game-field="startDate" value="${escapeHtml(normalizeDate(game.startDate || ""))}" placeholder="开始日期">
+        <input class="notes-field-input" type="date" data-game-field="endDate" value="${escapeHtml(normalizeDate(game.endDate || ""))}" placeholder="结束日期">
         <input class="notes-field-input" data-game-field="duration" value="${escapeHtml(game.duration || "")}" placeholder="时长">
         ${renderFullRouteGroup(game)}
       </div>
@@ -394,8 +396,10 @@ function renderDateBlock(date) {
         ${wheelSegment("day", d, date.id)}
         <span class="notes-date-sep">日</span>
       </div>
-      <button class="notes-fold-btn" data-fold="d:${date.id}">${open ? "▼" : "▲"}</button>
-      <button class="notes-del-btn" data-del-date="${date.id}">×</button>
+      <div class="notes-head-btns">
+        <button class="notes-fold-btn" data-fold="d:${date.id}">${open ? "▼" : "▲"}</button>
+        <button class="notes-del-btn" data-del-date="${date.id}">×</button>
+      </div>
     </div>
     ${open ? `
       <div class="notes-route-list">
@@ -427,8 +431,10 @@ function renderRouteBlock(route) {
   <div class="notes-route-block" data-route-id="${route.id}">
     <div class="notes-route-header">
       <span class="notes-route-name">${escapeHtml(route.charName || "共通线")}</span>
-      <button class="notes-fold-btn" data-fold="r:${route.id}">${open ? "▼" : "▲"}</button>
-      <button class="notes-del-btn" data-del-route="${route.id}">×</button>
+      <div class="notes-head-btns">
+        <button class="notes-fold-btn" data-fold="r:${route.id}">${open ? "▼" : "▲"}</button>
+        <button class="notes-del-btn" data-del-route="${route.id}">×</button>
+      </div>
     </div>
     ${open ? `
       ${!repeated ? `
