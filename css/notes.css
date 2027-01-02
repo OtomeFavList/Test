@@ -12,7 +12,7 @@
   --notes-input-size: 16px;
   background-color: var(--notes-bg, #fff7f9);
   color: var(--notes-text, #000);
-  padding: 24px 20px 60px;
+  padding: 0 0 60px;
 }
 
 /* 顶部筛选 */
@@ -77,15 +77,15 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding-left: 22px;
+  gap: 12px;
+  padding-left: 16px;
 }
 
 .notes-date-list::before,
 .notes-route-list::before {
   content: "";
   position: absolute;
-  left: 6px;
+  left: 5px;
   top: 8px;
   bottom: 8px;
   width: 2px;
@@ -106,10 +106,10 @@
 .notes-route-block::before {
   content: "";
   position: absolute;
-  left: -21px;
+  left: -15px;
   top: 8px;
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: var(--notes-img-border, #f6a5b8);
   border: 2px solid #fff;
@@ -118,7 +118,7 @@
 
 /* 嵌套在日期块内的路线竖状图，再缩进一级 */
 .notes-date-block .notes-route-list {
-  padding-left: 22px;
+  padding-left: 16px;
 }
 
 .notes-game-header,
@@ -408,10 +408,14 @@
 
 /* 移动端 */
 @media (max-width: 768px) {
-  .mode-wrap[data-mode="notes"] { padding: 16px 12px 48px; }
+  .mode-wrap[data-mode="notes"] { padding: 0 0 48px; }
   .notes-game-block { padding: 16px 12px; }
   .notes-game-cover { width: 36px; height: 48px; }
   .notes-route-cover { width: 48px; height: 64px; }
+  .notes-date-list,
+  .notes-route-list { padding-left: 14px; gap: 10px; }
+  .notes-date-block .notes-route-list { padding-left: 14px; }
+  .notes-route-head { gap: 10px; }
   .notes-field-input,
   .notes-date-input,
   .notes-field-select { min-width: 0; width: 100%; }
