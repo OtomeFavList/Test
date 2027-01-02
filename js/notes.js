@@ -76,7 +76,7 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
-// 中国时区当日，返回 YYYY-MM-DD
+// 中国时区当日
 function todayCN() {
   try {
     return new Intl.DateTimeFormat("en-CA", {
@@ -88,7 +88,7 @@ function todayCN() {
   }
 }
 
-// 日期统一
+// 日期
 function normalizeDate(value) {
   return String(value || "").trim().replace(/\./g, "-");
 }
@@ -166,7 +166,7 @@ function gameIdOfDate(dateId) {
   return null;
 }
 
-// 角色身份：优先用角色模板 id，其次用角色名；跨日期重复添加同一角色时据此聚合记录
+// 角色
 function charIdentity(route) {
   return route.charId ? `c:${route.charId}` : `n:${route.charName || "共通线"}`;
 }
@@ -231,7 +231,7 @@ function renderNotes() {
   if (!container) return;
   const tree = filteredTree();
   if (!notesDoc.games.length) {
-    container.innerHTML = `<div class="notes-empty-hint">还没有记录，点击上方「+ 添加游戏」开始。</div>`;
+    container.innerHTML = "";
     return;
   }
   container.innerHTML = tree.map(renderGameBlock).join("");
@@ -288,7 +288,7 @@ function renderGameBlock(game) {
         ${game.completed ? renderGameCompletion(game) : ""}
       </div>
       <div class="notes-date-list">
-        ${renderLocalFilteredDates(game, gFilter).map(renderDateBlock).join("") || `<div class="notes-empty-hint">暂无日期</div>`}
+        ${renderLocalFilteredDates(game, gFilter).map(renderDateBlock).join("") || ""}
       </div>
       <div class="notes-center-row">
         <button class="notes-add-btn" data-add-date="${game.id}">+ 添加日期</button>
@@ -399,7 +399,7 @@ function renderDateBlock(date) {
     </div>
     ${open ? `
       <div class="notes-route-list">
-        ${(date.routes || []).map(renderRouteBlock).join("") || `<div class="notes-empty-hint">暂无路线</div>`}
+        ${(date.routes || []).map(renderRouteBlock).join("") || ""}
       </div>
       <div class="notes-route-add-row">
         <input class="notes-field-input" data-free-route="${date.id}" placeholder="共通线 / 真相线等，可自行填写">
@@ -468,7 +468,7 @@ function renderRecordCountBreakdown(route) {
   const byType = {};
   (route.records || []).forEach((rec) => { byType[rec.type] = (byType[rec.type] || 0) + 1; });
   const rows = RECORD_TYPES.map((t) => byType[t.key] ? `<div class="notes-count-row">${t.label}：${byType[t.key]} 条</div>` : "").join("");
-  return `<div class="notes-count-breakdown">${rows || "<div class='notes-count-row'>暂无记录</div>"}</div>`;
+  return `<div class="notes-count-breakdown">${rows || ""}</div>`;
 }
 
 function renderRecordCard(record, routeId) {
@@ -578,7 +578,7 @@ function renderLinkPicker(record) {
       })));
     });
   }
-  if (!candidates.length) return `<div class="notes-empty-hint">暂无可关联的笔记</div>`;
+  if (!candidates.length) return "";
   const rows = candidates.map((rec) => {
     const checked = (record.links || []).includes(rec.id) ? "checked" : "";
     const label = (RECORD_TYPES.find((t) => t.key === rec.type) || {}).label || rec.type;
@@ -886,7 +886,8 @@ function openGameModal() {
   if (search) search.value = "";
   const list = $(".annual-global-game-list", modal);
   if (list) {
-    list.innerHTML = getCombinedGameList().map((game, idx) =>
+    const notesSortedGames = [...getCombinedGameList()].sort((a, b) => a.name.localeCompare(b.name, "zh-CN"));
+    list.innerHTML = notesSortedGames.map((game, idx) =>
       `<div class="game-option-item" data-game-id="${game.id}">${renderGameSelectItem(game, idx)}</div>`
     ).join("");
   }
