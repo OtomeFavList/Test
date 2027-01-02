@@ -62,7 +62,7 @@
 
 .notes-add-btn:hover { background: #992e2e; }
 
-/* 层级块：顶层游戏卡片对齐 Annual/FavList 内卡 */
+/* 层级块 */
 .notes-game-block {
   margin-bottom: 16px;
   border: 1px solid var(--notes-img-border, #f6a5b8);
@@ -71,7 +71,7 @@
   padding: 18px;
 }
 
-/* 日期、路线不再生成独立边框，在游戏框内以竖状图排列 */
+/* 日期、路线以竖状图排列 */
 .notes-date-list,
 .notes-route-list {
   position: relative;
@@ -394,7 +394,7 @@
   padding: 24px 0;
 }
 
-/* 平板/宽屏手机：与 Annual 统一防溢出规则 */
+/* 平板宽屏手防溢出 */
 @media (max-width: 1200px) {
   .notes-game-block,
   .notes-date-block,
