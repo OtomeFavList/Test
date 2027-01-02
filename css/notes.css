@@ -147,6 +147,10 @@
   justify-content: center;
 }
 
+.notes-fold-btn {
+  margin-left: auto;
+}
+
 .notes-del-btn {
   margin-left: auto;
 }
@@ -159,10 +163,11 @@
 
 .notes-game-cover {
   width: 48px;
-  height: 64px;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
   border-radius: 8px;
-  border: 1px solid var(--notes-img-border, #f6a5b8);
+  border: 1px solid #eee;
+  flex-shrink: 0;
 }
 
 .notes-game-title { display: flex; flex-direction: column; gap: 2px; }
@@ -173,9 +178,11 @@
 .notes-game-filter-row,
 .notes-rating-row {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   gap: 12px;
   align-items: center;
+  justify-content: flex-start;
   margin: 12px 0;
 }
 
@@ -261,10 +268,11 @@
 
 .notes-route-cover {
   width: 64px;
-  height: 84px;
+  height: 64px;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: 10px;
-  border: 1px solid var(--notes-img-border, #f6a5b8);
+  border-radius: 8px;
+  border: 1px solid #eee;
   flex-shrink: 0;
 }
 
@@ -324,8 +332,10 @@
 /* 添加记录按钮 */
 .notes-add-record-row {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   gap: 8px;
+  justify-content: flex-start;
   margin: 12px 0;
 }
 
@@ -410,39 +420,51 @@
 @media (max-width: 768px) {
   .mode-wrap[data-mode="notes"] { padding: 0 0 48px; }
   .notes-game-block { padding: 16px 12px; }
-  .notes-game-cover { width: 36px; height: 48px; }
-  .notes-route-cover { width: 48px; height: 64px; }
+  .notes-game-cover { width: 36px; height: auto; }
+  .notes-route-cover { width: 48px; height: 48px; aspect-ratio: 1 / 1; }
   .notes-date-list,
   .notes-route-list { padding-left: 14px; gap: 10px; }
   .notes-date-block .notes-route-list { padding-left: 14px; }
   .notes-route-head { gap: 10px; }
   .notes-field-input,
   .notes-date-input,
-  .notes-field-select { min-width: 0; width: 100%; }
+  .notes-field-select { min-width: 0; width: auto; }
   .notes-game-meta-row,
-  .notes-game-filter-row { flex-direction: column; align-items: stretch; }
+  .notes-game-filter-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
 }
 
 /* 模块二补充：筛选条 */
 .mode-wrap[data-mode="notes"] { position: relative; }
 .notes-filter-date {
   display: inline-flex;
+  flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-start;
   gap: 6px;
 }
 .notes-filter-sep { color: var(--notes-sub, #b85878); }
 .notes-type-chips,
 .notes-mood-chips {
   display: inline-flex;
+  flex-direction: row;
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
+  justify-content: flex-start;
 }
 .notes-mood-row {
   display: inline-flex;
+  flex-direction: row;
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
+  justify-content: flex-start;
 }
 
 /* 单游戏筛选面板 */
@@ -502,14 +524,19 @@
   text-align: center;
   box-sizing: border-box;
 }
+.notes-date-wheel-input[data-date-wheel="year"] {
+  width: 78px;
+}
 .notes-date-sep { color: var(--notes-sub, #b85878); font-size: 13px; }
 
 /* 路线行 */
 .notes-route-add-row {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
+  justify-content: flex-start;
   margin: 12px 0;
 }
 
