@@ -62,22 +62,63 @@
 
 .notes-add-btn:hover { background: #992e2e; }
 
-/* 层级块 */
-.notes-game-block,
-.notes-date-block,
-.notes-route-block {
-  margin-bottom: 18px;
-  border: 1px solid var(--notes-border, #eee);
-  border-radius: 14px;
+/* 层级块：顶层游戏卡片对齐 Annual/FavList 内卡 */
+.notes-game-block {
+  margin-bottom: 16px;
+  border: 1px solid var(--notes-img-border, #f6a5b8);
+  border-radius: 12px;
   background: #fff;
-  padding: 16px;
+  padding: 18px;
 }
 
+/* 日期、路线不再生成独立边框，在游戏框内以竖状图排列 */
 .notes-date-list,
 .notes-route-list {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
+  padding-left: 22px;
+}
+
+.notes-date-list::before,
+.notes-route-list::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--notes-img-border, #f6a5b8);
+}
+
+.notes-date-block,
+.notes-route-block {
+  position: relative;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 0;
+}
+
+.notes-date-block::before,
+.notes-route-block::before {
+  content: "";
+  position: absolute;
+  left: -21px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--notes-img-border, #f6a5b8);
+  border: 2px solid #fff;
+  box-sizing: border-box;
+}
+
+/* 嵌套在日期块内的路线竖状图，再缩进一级 */
+.notes-date-block .notes-route-list {
+  padding-left: 22px;
 }
 
 .notes-game-header,
@@ -125,8 +166,8 @@
 }
 
 .notes-game-title { display: flex; flex-direction: column; gap: 2px; }
-.notes-game-name { font-size: 17px; font-weight: 700; color: var(--notes-text, #000); }
-.notes-game-meta { font-size: 12px; color: var(--notes-sub, #b85878); }
+.notes-game-name { font-size: 18px; font-weight: 700; color: var(--notes-text, #000); }
+.notes-game-meta { font-size: 14px; color: var(--notes-sub, #b85878); }
 
 .notes-game-meta-row,
 .notes-game-filter-row,
@@ -166,7 +207,7 @@
   border: 1px solid var(--notes-border, #eee);
   border-radius: 6px;
   background: #fff;
-  font-size: var(--notes-input-size, 16px);
+  font-size: 15px;
   color: var(--notes-text, #000);
   resize: vertical;
   box-sizing: border-box;
@@ -237,7 +278,7 @@
 }
 
 .notes-route-name { font-size: 16px; font-weight: 700; }
-.notes-record-count { font-size: 12px; color: var(--notes-sub, #b85878); cursor: pointer; }
+.notes-record-count { font-size: 13px; color: var(--notes-sub, #b85878); cursor: pointer; }
 
 /* 记录卡片 */
 .notes-record-list {
@@ -251,7 +292,7 @@
   border: 1px solid var(--notes-border, #eee);
   border-radius: 10px;
   padding: 12px;
-  background: var(--notes-bg, #fff7f9);
+  background: #fff;
 }
 
 .notes-record-head {
@@ -262,14 +303,14 @@
 }
 
 .notes-record-type {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--notes-title, #b33a3a);
 }
 
 .notes-fav-tag,
 .notes-mood-tag {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--notes-sub, #b85878);
 }
 
@@ -353,9 +394,22 @@
   padding: 24px 0;
 }
 
+/* 平板/宽屏手机：与 Annual 统一防溢出规则 */
+@media (max-width: 1200px) {
+  .notes-game-block,
+  .notes-date-block,
+  .notes-route-block,
+  .notes-record-card {
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+}
+
 /* 移动端 */
 @media (max-width: 768px) {
   .mode-wrap[data-mode="notes"] { padding: 16px 12px 48px; }
+  .notes-game-block { padding: 16px 12px; }
   .notes-game-cover { width: 36px; height: 48px; }
   .notes-route-cover { width: 48px; height: 64px; }
   .notes-field-input,
@@ -565,12 +619,12 @@
   border-radius: 12px;
   background: var(--notes-bg, #fff7f9);
   color: var(--notes-sub, #b85878);
-  font-size: 12px;
+  font-size: 13px;
   padding: 4px 10px;
   cursor: pointer;
 }
 .notes-link-tag {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--notes-sub, #b85878);
 }
 .notes-link-picker {
@@ -593,7 +647,7 @@
   gap: 4px;
   margin-top: 6px;
 }
-.notes-count-row { font-size: 12px; color: var(--notes-sub, #b85878); }
+.notes-count-row { font-size: 13px; color: var(--notes-sub, #b85878); }
 
 /* 关联跳转高亮 */
 .notes-flash { outline: 2px solid #b33a3a; outline-offset: 2px; }
