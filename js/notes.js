@@ -267,12 +267,12 @@ function renderGameBlock(game) {
   return `
   <div class="notes-game-block" data-game-id="${game.id}">
     <div class="notes-game-header">
-      <button class="notes-fold-btn" data-fold="g:${game.id}">${gameOpen ? "▼" : "▲"}</button>
       ${cover ? `<img class="notes-game-cover" src="${cover}" alt="">` : ""}
       <div class="notes-game-title">
         <span class="notes-game-name">${escapeHtml(game.gameName)}</span>
         <span class="notes-game-meta">${totalRecords} 条记录 · ${totalFav} 收藏点</span>
       </div>
+      <button class="notes-fold-btn" data-fold="g:${game.id}">${gameOpen ? "▼" : "▲"}</button>
       <button class="notes-del-btn" data-del-game="${game.id}">×</button>
     </div>
     ${gameOpen ? `
@@ -386,7 +386,6 @@ function renderDateBlock(date) {
   return `
   <div class="notes-date-block" data-date-id="${date.id}">
     <div class="notes-date-header">
-      <button class="notes-fold-btn" data-fold="d:${date.id}">${open ? "▼" : "▲"}</button>
       <div class="notes-date-wheel">
         ${wheelSegment("year", y, date.id)}
         <span class="notes-date-sep">年</span>
@@ -395,6 +394,7 @@ function renderDateBlock(date) {
         ${wheelSegment("day", d, date.id)}
         <span class="notes-date-sep">日</span>
       </div>
+      <button class="notes-fold-btn" data-fold="d:${date.id}">${open ? "▼" : "▲"}</button>
       <button class="notes-del-btn" data-del-date="${date.id}">×</button>
     </div>
     ${open ? `
@@ -412,11 +412,8 @@ function renderDateBlock(date) {
 
 function wheelSegment(field, value, dateId) {
   return `
-  <span class="notes-wheel-seg">
-    <button type="button" class="notes-wheel-btn" data-wheel="${field}" data-dir="up" data-date-id="${dateId}">▲</button>
-    <input class="notes-date-wheel-input" type="number" min="1" data-date-wheel="${field}" data-date-id="${dateId}" value="${escapeHtml(value)}">
-    <button type="button" class="notes-wheel-btn" data-wheel="${field}" data-dir="down" data-date-id="${dateId}">▼</button>
-  </span>`;
+  <input class="notes-date-wheel-input" type="number" min="1" data-date-wheel="${field}" data-date-id="${dateId}" value="${escapeHtml(value)}">
+`;
 }
 
 function renderRouteBlock(route) {
@@ -429,8 +426,8 @@ function renderRouteBlock(route) {
   return `
   <div class="notes-route-block" data-route-id="${route.id}">
     <div class="notes-route-header">
-      <button class="notes-fold-btn" data-fold="r:${route.id}">${open ? "▼" : "▲"}</button>
       <span class="notes-route-name">${escapeHtml(route.charName || "共通线")}</span>
+      <button class="notes-fold-btn" data-fold="r:${route.id}">${open ? "▼" : "▲"}</button>
       <button class="notes-del-btn" data-del-route="${route.id}">×</button>
     </div>
     ${open ? `
